@@ -22,6 +22,8 @@ protected:
     float stateTimer;
     bool facingRight;
     bool onGround;
+
+    bool hitConsumed = false; 
     
     // Animation
     float animationTime;
@@ -48,6 +50,8 @@ public:
     bool isFacingRight() const { return facingRight; }
     float getAttackRange() const { return attackRange; }
     float getAttackDamage() const { return attackDamage; }
+    bool canDealHit() const { return isAttacking() && !hitConsumed; }   
+    void markHitDealt() { hitConsumed = true; }                        
     
     // Setters
     void setState(EntityState newState);

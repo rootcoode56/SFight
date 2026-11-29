@@ -49,13 +49,21 @@ void Player::render(sf::RenderWindow& window) {
 
 void Player::handleInput(float dt) {
     if (state == EntityState::DEAD || state == EntityState::ATTACKING) return;
-    
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)) {
-        moveLeft(dt);
+
+    bool left  = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A);
+    bool right = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D);
+
+    if (left)  moveLeft(dt);
+    if (right) moveRight(dt);
+
+    // Stop when no movement key is held (keep the dash velocity while dodging)
+    if (!left && !right && state != EntityState::DODGING) {
+        velocity.x = 0.0f;
+        if (state == EntityState::MOVING) {
+            setState(EntityState::IDLE);
+        }
     }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
-        moveRight(dt);
-    }
+
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) && onGround) {
         jump();
     }
@@ -65,8 +73,7 @@ void Player::handleInput(float dt) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift) && dodgeTimer <= 0.0f) {
         dodge();
     }
-    
-    // Blocking
+
     block(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S));
 }
 

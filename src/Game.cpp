@@ -141,36 +141,50 @@ void Game::updateGame(float dt) {
 
 void Game::handleCombat() {
     if (!player || player->isDead()) return;
-    
-    // Player attacks enemies
-    if (player->isAttacking()) {
+
+    // Player attacks enemies and boss (once per swing)
+    if (player->canDealHit()) {
         sf::FloatRect playerAttackZone = player->getBounds();
         float attackDir = player->isFacingRight() ? player->getAttackRange() : -player->getAttackRange();
         playerAttackZone.position.x += attackDir;
-        
+
         for (auto& enemy : enemies) {
             if (!enemy->isDead() && playerAttackZone.findIntersection(enemy->getBounds()).has_value()) {
                 enemy->takeDamage(player->getAttackDamage());
             }
         }
-        
         if (boss && !boss->isDead() && playerAttackZone.findIntersection(boss->getBounds()).has_value()) {
             boss->takeDamage(player->getAttackDamage());
         }
+        player->markHitDealt();
     }
-    
-    // Enemies attack player
+
+    // Enemies attack player (once per swing)
     for (auto& enemy : enemies) {
-        if (enemy->isAttacking()) {
+        if (enemy->canDealHit()) {
             sf::FloatRect enemyAttackZone = enemy->getBounds();
             float attackDir = enemy->isFacingRight() ? enemy->getAttackRange() : -enemy->getAttackRange();
             enemyAttackZone.position.x += attackDir;
-            
+
             if (enemyAttackZone.findIntersection(player->getBounds()).has_value()) {
                 player->takeDamage(enemy->getAttackDamage());
             }
+            enemy->markHitDealt();
         }
     }
+
+    // Boss attacks player (once per swing)
+    if (boss && boss->canDealHit()) {
+        sf::FloatRect bossAttackZone = boss->getBounds();
+        float attackDir = boss->isFacingRight() ? boss->getAttackRange() : -boss->getAttackRange();
+        bossAttackZone.position.x += attackDir;
+
+        if (bossAttackZone.findIntersection(player->getBounds()).has_value()) {
+            player->takeDamage(boss->getAttackDamage());
+        }
+        boss->markHitDealt();
+    }
+}
     
     // Boss attacks player
     if (boss && boss->isAttacking()) {

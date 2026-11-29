@@ -69,6 +69,9 @@ sf::FloatRect Entity::getBounds() const {
 void Entity::setState(EntityState newState) {
     state = newState;
     stateTimer = 0.0f;
+    if (newState == EntityState::ATTACKING) {
+        hitConsumed = false; 
+    }
 }
 
 void Entity::applyGravity(float dt) {
