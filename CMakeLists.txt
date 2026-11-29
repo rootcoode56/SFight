@@ -4,11 +4,20 @@ project(ShadowFight LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Find SFML (version 3.0+)
-find_package(SFML COMPONENTS Graphics Window Audio REQUIRED)
+# Download and build SFML 3 automatically (requires Git and internet on first configure)
+include(FetchContent)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)      # static link: no DLLs to copy
+set(SFML_BUILD_AUDIO OFF CACHE BOOL "" FORCE)       # game doesn't use audio
+set(SFML_BUILD_NETWORK OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(
+    SFML
+    GIT_REPOSITORY https://github.com/SFML/SFML.git
+    GIT_TAG 3.0.1
+    GIT_SHALLOW ON
+)
+FetchContent_MakeAvailable(SFML)
 
-# Source files
-set(SOURCES
+add_executable(ShadowFight
     src/main.cpp
     src/Game.cpp
     src/Entity.cpp
@@ -18,32 +27,5 @@ set(SOURCES
     src/GameState.cpp
 )
 
-# Headers
-set(HEADERS
-    include/Game.h
-    include/Entity.h
-    include/Player.h
-    include/Enemy.h
-    include/Boss.h
-    include/GameState.h
-    include/Constants.h
-)
-
-# Executable
-add_executable(ShadowFight ${SOURCES} ${HEADERS})
-
-# Include directories
 target_include_directories(ShadowFight PRIVATE include)
-
-# Link SFML
-target_link_libraries(ShadowFight SFML::Graphics SFML::Window SFML::Audio)
-
-# Copy DLLs on Windows
-if(WIN32)
-    add_custom_command(TARGET ShadowFight POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            $<TARGET_FILE:SFML::Graphics>
-            $<TARGET_FILE:SFML::Window>
-            $<TARGET_FILE:SFML::Audio>
-            $<TARGET_FILE_DIR:ShadowFight>)
-endif()
+target_link_libraries(ShadowFight PRIVATE SFML::Graphics)

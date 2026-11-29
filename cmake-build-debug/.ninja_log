@@ -1,9 +1,0 @@
-# ninja log v7
-18	879	7846386427685274	CMakeFiles/ShadowFight.dir/src/Player.cpp.obj	5f67d0ddb93f021c
-28	972	7846386427786630	CMakeFiles/ShadowFight.dir/src/Boss.cpp.obj	9c88a1d42a56da6e
-13	984	7846386427645256	CMakeFiles/ShadowFight.dir/src/Entity.cpp.obj	c12f653f319b12b5
-22	1010	7846386427737140	CMakeFiles/ShadowFight.dir/src/Enemy.cpp.obj	2f24d1a08852af24
-3	1092	7846386427536270	CMakeFiles/ShadowFight.dir/src/main.cpp.obj	58ef36c881bbd45
-34	1117	7846386427841430	CMakeFiles/ShadowFight.dir/src/GameState.cpp.obj	1bc3eefa49e67294
-9	1413	7846386427599139	CMakeFiles/ShadowFight.dir/src/Game.cpp.obj	25eb1e61299cca2e
-1414	2135	7846386441631225	ShadowFight.exe	a611d919d78709e

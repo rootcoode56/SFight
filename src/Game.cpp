@@ -185,18 +185,6 @@ void Game::handleCombat() {
         boss->markHitDealt();
     }
 }
-    
-    // Boss attacks player
-    if (boss && boss->isAttacking()) {
-        sf::FloatRect bossAttackZone = boss->getBounds();
-        float attackDir = boss->isFacingRight() ? boss->getAttackRange() : -boss->getAttackRange();
-        bossAttackZone.position.x += attackDir;
-        
-        if (bossAttackZone.findIntersection(player->getBounds()).has_value()) {
-            player->takeDamage(boss->getAttackDamage());
-        }
-    }
-}
 
 void Game::spawnEnemies() {
     std::random_device rd;
